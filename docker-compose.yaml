@@ -7,6 +7,7 @@ services:
         - mongodb
       volumes: 
         - sharefile:/var/lib/docker/volumes/sharefile/_data
+        - ./config/targhe.json:/config/targhe.json:ro
       restart: unless-stopped
       networks:
         - default_network
@@ -27,28 +28,20 @@ services:
   mongodb:
       image: bsaifullin/mongodb-armv7l:3.2
       container_name: mongodb_1
-      environment:
-      - MONGODB_INITDB_ROOT_USERNAME=administrator
-      - MONGODB_INITDB_ROOT_PASSWORD=Admin123.
       volumes:
       - /home/barry/mongodb/database:/data/db
-      ports:
-      - 8081:8081
       restart: unless-stopped
       networks:
        - default_network
 
   mongodb_backup:
-    image: teknofile/tkf-mongodump:latest
+    image: teknofile/tkf-mongodump@sha256:29c465218831d81d8b01070f758c8503fb2c57b3527e0e88f5fbb2ddde56232e
     container_name: mongodb_backup
     volumes:
       - /home/barry/mongodb/backup:/backup
+      - ./backup/backup.sh:/backup.sh:ro
     command: >
-      sh -c "mkdir /etc/cron.d
-             echo '0 2 * * * mongodump --host mongodb_1 --out /backup/`date +\\%Y-\\%m-\\%d`' > /etc/cron.d/mongodb-backup &&
-             chmod 0644 /etc/cron.d/mongodb-backup &&
-             crontab /etc/cron.d/mongodb-backup &&
-             crond -f"
+      sh -c "echo '0 2 * * * sh /backup.sh > /proc/1/fd/1 2>&1' | crontab - && exec crond -f"
     depends_on:
       - mongodb
     restart: unless-stopped
@@ -60,6 +53,8 @@ services:
       container_name: rest_api_mongo_1
       ports:
        - 5678:5678
+      volumes:
+       - ./config/targhe.json:/config/targhe.json:ro
       restart: unless-stopped
       depends_on: 
         - mongodb
