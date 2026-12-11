@@ -1,0 +1,20 @@
+{
+  "agenti": [
+    { "codice": 111, "nome": "Ag. Rossi Prova", "attivo": true },
+    { "codice": 916, "nome": "Isp. Verdi Prova", "attivo": true },
+    { "codice": 913, "nome": "Isp. Bianchi Prova", "attivo": true },
+    { "codice": 104, "nome": "Ag. Neri Prova", "attivo": true },
+    { "codice": 915, "nome": "Ag. Gialli Prova", "attivo": false }
+  ],
+  "vie": [
+    { "telecamera": "VIA_VINOVO", "codice": 81 },
+    { "telecamera": "VIA_TORINO", "codice": 2570 },
+    { "telecamera": "VIA_PINEROLO", "codice": 54 },
+    { "telecamera": "VIA_EUROPA_SP142", "codice": 2572 },
+    { "telecamera": "RONDO", "codice": 2578 },
+    { "telecamera": "VIA_EUROPA_CIMITERO", "codice": 2726 },
+    { "telecamera": "BARACCONE", "codice": 2734 },
+    { "telecamera": "RISERA_DA_NONE", "codice": 2733 },
+    { "telecamera": "RISERA_DA_STUPINIGI", "codice": 2732 }
+  ]
+}

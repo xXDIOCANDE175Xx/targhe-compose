@@ -1,0 +1,39 @@
+# Ambiente di prova: costruisce i servizi dai repository affiancati a targhe-compose.
+# Si avvia con ./prova.sh, vedi README.md.
+services:
+  processor_application:
+    build: ../../targheTools
+    networks: {default: {aliases: [processor_application1]}}
+    depends_on: [mongodb]
+    volumes:
+      - sharefile:/var/lib/docker/volumes/sharefile/_data
+      - ${TARGHE_CONFIG:-./targhe.test.json}:/config/targhe.json:ro
+    restart: unless-stopped
+
+  web_server_application:
+    build: ../../webpageTargheTools
+    depends_on: [processor_application]
+    ports: ["${BIND_IP:-127.0.0.1}:8080:8080"]
+    volumes:
+      - sharefile:/var/lib/docker/volumes/sharefile/_data
+    restart: unless-stopped
+
+  mongodb:
+    image: ${MONGO_IMAGE:-mongo:3.2}
+    networks: {default: {aliases: [mongodb_1]}}
+
+  rest_api_mongodb:
+    build: ../../restAPIMongo
+    depends_on: [mongodb]
+    ports: ["${BIND_IP:-127.0.0.1}:5678:5678"]
+    volumes:
+      - ${TARGHE_CONFIG:-./targhe.test.json}:/config/targhe.json:ro
+    restart: unless-stopped
+
+  web_gui_mongodb:
+    build: ../../webGuiMongo
+    depends_on: [rest_api_mongodb]
+    ports: ["${BIND_IP:-127.0.0.1}:8082:80"]
+
+volumes:
+  sharefile:
