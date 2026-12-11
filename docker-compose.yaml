@@ -2,7 +2,7 @@ version: '3.3'
 services:
   processor_application:
       container_name: processor_application1
-      image: diocande175/processor:1.3
+      image: diocande175/processor:2.0.1
       depends_on: 
         - mongodb
       volumes: 
@@ -16,7 +16,7 @@ services:
       container_name: web_server_application1
       ports: 
         - "8080:8080"
-      image: diocande175/webservertools:2.0
+      image: diocande175/webservertools:3.0
       depends_on: 
         - processor_application
       volumes: 
